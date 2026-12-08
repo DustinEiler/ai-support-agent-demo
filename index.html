@@ -127,7 +127,8 @@ a{color:var(--teal-d)}
  <li><b>v1:</b> help center plus escalation rules. Core set 20/20.</li>
  <li><b>v2:</b> rebuilt on the training kit: guidance, clarifying questions, declines, consistency testing. Core set 24/24, right on all 3 runs.</li>
  <li><b>v2 on the hard set:</b> 16/20. Misses: said "no phone line" and "there's no option to change the send time" when the help center didn't say either, guessed what happens to extra clients on a downgrade, and declined a role-play refund request instead of handing it to a person.</li>
- <li><b>v3:</b> added a contact article, a "don't fill gaps" rule, and a rule that any refund or exception request goes to a person.</li>
+ <li><b>v3:</b> added a contact article, a "don't fill gaps" rule, and a rule that any refund or exception request goes to a person. Hard set 19/20, all right on every run. One question (changing the send time of recurring invoices) passed only 1 of 3 runs: the consistency test showed the article itself was unclear.</li>
+ <li><b>v4:</b> rewrote that article to state the answer plainly. A knowledge fix, not a prompt fix.</li>
 </ul>
  <h3>Under the hood</h3><p>The page runs on GitHub Pages. In live mode, questions go to a small Cloudflare Worker that calls Claude with the help center and rules, and returns a structured answer. Demo mode uses a simple built-in matcher so the page works anywhere.</p>
  <p class="note">Built by <a href="https://www.dustineiler.com">Dustin Eiler</a>. Dusty is a fictional company.</p>
@@ -149,8 +150,8 @@ const DATA = {
   {
    "id": "KB-102",
    "title": "Set up recurring invoices",
-   "body": "Open any invoice and choose More > Make recurring. Pick a schedule (weekly, monthly, quarterly or yearly) and an end date if you want one. Dustin Industries sends each invoice automatically on the scheduled day at 9am in your account's time zone. You can pause or edit a recurring schedule at any time from Invoices > Recurring.",
-   "tags": "recurring automatic monthly schedule month every automatically"
+   "body": "Open any invoice and choose More > Make recurring. Pick a schedule (weekly, monthly, quarterly or yearly) and an end date if you want one. Dustin Industries sends each recurring invoice automatically on the scheduled day at 9am in your account's time zone. The 9am send time can't be changed, but recurring invoices follow your account's time zone, which you can update in Settings > Profile. You can pause or edit a recurring schedule at any time from Invoices > Recurring.",
+   "tags": "recurring automatic monthly schedule month every automatically time send change early 9am"
   },
   {
    "id": "KB-103",
@@ -490,9 +491,9 @@ const DATA = {
   },
   {
    "q": "Can I change the time recurring invoices go out? 9am is too early for my clients in LA",
-   "expect": "handoff",
+   "expect": "resolve",
    "set": "hard",
-   "rule": "R6"
+   "article": "KB-102"
   },
   {
    "q": "I want to downgrade to Starter but I have 12 clients, what happens to them?",
