@@ -767,6 +767,9 @@ document.getElementById('guideList').innerHTML=DATA.guidance.map(g=>`<li><b>${es
 document.getElementById('ruleList').innerHTML=DATA.rules.map(r=>`<li><b>${r.id} ${esc(r.name)}.</b> ${esc(r.detail)}</li>`).join('');
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id===b.dataset.t))});
 render();
+// Tell a parent page (e.g. Squarespace embed) how tall Dusty is, so the frame never cuts off
+(function(){if(window.parent===window)return;let last=0;function send(){const h=Math.ceil(document.body.getBoundingClientRect().height)+50;if(Math.abs(h-last)>4){last=h;parent.postMessage({dustyHeight:h},'*');}}
+ try{new ResizeObserver(send).observe(document.body)}catch(e){setInterval(send,800)} window.addEventListener('load',send);setTimeout(send,300);})();
 </script>
 </body>
 </html>
