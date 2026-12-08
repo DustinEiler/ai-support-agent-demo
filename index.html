@@ -137,7 +137,7 @@ a{color:var(--teal-d)}
 <footer>Built by <a href="https://www.dustineiler.com">Dustin Eiler</a> · Dusty is fictional · Logs stay in your browser.</footer>
 
 <script>
-const WORKER_URL = "https://support-agent-demo.dustinportland.workers.dev"; // paste your Cloudflare Worker URL here to turn on live Claude answers
+const WORKER_URL = "https://support-agent-demo.dustinportland.workers.dev"; // paste your Cloudflare Worker URL here to turn on live AI answers
 const DATA = {
  "company": "Dustin Industries",
  "kb": [
@@ -634,7 +634,7 @@ const RULE = Object.fromEntries(DATA.rules.map(r=>[r.id,r]));
 const ART = Object.fromEntries(DATA.kb.map(a=>[a.id,a]));
 const LIVE = !!WORKER_URL;
 document.getElementById('mode').className='badge '+(LIVE?'live':'demo');
-document.getElementById('mode').textContent=LIVE?'LIVE · CLAUDE':'DEMO MODE';
+document.getElementById('mode').textContent=LIVE?'LIVE · AI':'DEMO MODE';
 
 // ---------- storage ----------
 let LOG=[], TESTS=null;
